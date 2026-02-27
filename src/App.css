@@ -1,0 +1,179 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ── Header ── */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 60px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cardboard-dark);
+}
+
+.logo-text {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+}
+
+.panel-nav {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-secondary);
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.nav-tab:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.nav-tab.active {
+  background: var(--paper);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  background: var(--cardboard);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 9px;
+  margin-left: 2px;
+}
+
+/* ── Main ── */
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 48px;
+  overflow: hidden;
+}
+
+.panel-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Box Animation Overlay ── */
+
+.box-anim-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.box-anim-mover {
+  position: absolute;
+  width: 140px;
+  height: 120px;
+}
+
+/* ── Conveyor Belt ── */
+
+.conveyor-belt {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: var(--conveyor-dark);
+  z-index: 100;
+  overflow: hidden;
+}
+
+.belt-surface {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--conveyor-dark) 0px,
+    var(--conveyor-dark) 18px,
+    var(--conveyor-mid) 18px,
+    var(--conveyor-mid) 20px
+  );
+  animation: beltScroll 0.8s linear infinite;
+}
+
+@keyframes beltScroll {
+  0% { background-position: 0 0; }
+  100% { background-position: 20px 0; }
+}
+
+.rollers {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 13px 12px 0;
+  gap: 4px;
+}
+
+.roller {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #888 0deg,
+    #666 90deg,
+    #888 180deg,
+    #666 270deg,
+    #888 360deg
+  );
+  border: 2px solid #555;
+  flex-shrink: 0;
+  animation: rollerSpin 0.6s linear infinite;
+}
+
+@keyframes rollerSpin {
+  to { transform: rotate(360deg); }
+}
